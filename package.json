@@ -20,6 +20,7 @@
     "type": "git",
     "url": "https://github.com/maxprograms-com/TypesBook.git"
   },
+  "license": "EPL-1.0",
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "copy-catalog": "node -e \"require('node:fs').cpSync('catalog', 'dist/catalog', { recursive: true })\"",
