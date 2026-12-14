@@ -15,10 +15,12 @@ npm install -g typesbook
 ## Command-line usage
 
 ```bash
-typesbook -i <input-file> -o <output-file>
+typesbook -i <input-file> -o <output-file> [-c <catalog-file>]
 ```
 
 Replace `<input-file>` with the path to your input DocBook XML file and `<output-file>` with the desired path for the merged output.
+
+Use `-c` to replace the bundled XML catalog with your own `<catalog-file>`.
 
 ## Library usage
 

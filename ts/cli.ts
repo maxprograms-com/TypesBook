@@ -11,13 +11,15 @@
  *     Maxprograms - initial API and implementation
  *******************************************************************************/
 
+import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { TypesBookMerger } from "./typesbook.js";
 
 export class TypesBookCli {
-    private readonly catalogFile: string = resolve(
+    
+    private readonly defaultCatalogFile: string = resolve(
         dirname(fileURLToPath(import.meta.url)),
         "../catalog/catalog.xml"
     );
@@ -27,6 +29,10 @@ export class TypesBookCli {
             const { values } = parseArgs({
                 args: arguments_,
                 options: {
+                    catalog: {
+                        type: "string",
+                        short: "c"
+                    },
                     help: {
                         type: "boolean",
                         short: "h"
@@ -50,12 +56,17 @@ export class TypesBookCli {
 
             const input = values.input;
             const output = values.output;
-            if (typeof input !== "string" || typeof output !== "string") {
+            const catalog = values.catalog ?? this.defaultCatalogFile;
+            if (typeof input !== "string" || typeof output !== "string" || typeof catalog !== "string") {
                 console.error(this.usage());
                 return 1;
             }
+            if (!existsSync(catalog)) {
+                console.error("Catalog file not found: " + catalog);
+                return 1;
+            }
 
-            new TypesBookMerger(this.catalogFile).merge(input, output);
+            new TypesBookMerger(catalog).merge(input, output);
             return 0;
         } catch (error) {
             console.error(error instanceof Error ? error.message : error);
@@ -64,7 +75,7 @@ export class TypesBookCli {
     }
 
     private usage(): string {
-        return "Usage: typesbook -i input_file -o output_file";
+        return "Usage: typesbook -i input_file -o output_file [-c catalog_file]";
     }
 }
 
